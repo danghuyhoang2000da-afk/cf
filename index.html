@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Mời em đi cafe ☕</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ffd1dc,#ffe6f0,#f5d0ff);
+text-align:center;
+}
+
+h1{
+font-size:28px;
+color:#444;
+margin-bottom:40px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:#ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Em có muốn đi cà phê với anh hôm nay không? ☕</h1>
+
+<div class="buttons">
+<button id="yes" onclick="agree()">Đồng ý</button>
+<button id="no" onclick="growYes()">Không đồng ý</button>
+</div>
+
+<script>
+
+let size=18
+
+function growYes(){
+
+size+=20
+
+let yes=document.getElementById("yes")
+yes.style.fontSize=size+"px"
+yes.style.padding=(size/2)+"px "+size+"px"
+
+if(size>200){
+
+yes.style.position="fixed"
+yes.style.top="0"
+yes.style.left="0"
+yes.style.width="100vw"
+yes.style.height="100vh"
+yes.style.borderRadius="0"
+yes.style.fontSize="50px"
+
+}
+
+}
+
+function agree(){
+
+document.body.innerHTML=`
+
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ffd1dc,#ffe6f0,#f5d0ff);
+padding:30px;
+">
+
+<h2>
+Cảm ơn em đã đồng ý ❤️<br><br>
+Để 11h30 anh qua đón em nha.<br><br>
+Anh biết em tự làm hết được<br>
+nhưng anh nghĩ em sẽ vui hơn<br>
+nếu anh làm giúp em<br>
+từ những điều nhỏ nhặt này.
+</h2>
+
+</div>
+
+`
+
+}
+
+</script>
+
+</body>
+</html>
